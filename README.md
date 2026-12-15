@@ -94,16 +94,13 @@ Fixes merged into other people's projects. One dot per merged pull request.
 - [morluto/rea#7225](https://github.com/morluto/rea/pull/7225): Chrome DevTools HAR files whose `serverIPAddress` is a bracketed IPv6 address are inspected instead of refused as a whole
 - [google/osv-scanner#3214](https://github.com/google/osv-scanner/pull/3214): Rust call analysis logs and skips an `.rlib` whose ar member header has a negative or non-numeric size, instead of panicking and ending the whole scan
 - [getkin/kin-openapi#1424](https://github.com/getkin/kin-openapi/pull/1424): a `$ref` under a header's `content` is resolved, so a valid OpenAPI document no longer fails validation with `found unresolved ref`
+- [ahmad-a0/silverbullet-mcp#19](https://github.com/ahmad-a0/silverbullet-mcp/pull/19): the note-editing tools only write `.md` notes
 
 </details>
 
 ## In review
 
-- [stripe/link-cli#370](https://github.com/stripe/link-cli/pull/370): `--auth` without a path is refused instead of logging out the default session
-- [ahmad-a0/silverbullet-mcp#19](https://github.com/ahmad-a0/silverbullet-mcp/pull/19): the note-editing tools only write `.md` notes
-- [christian-korneck/claude-desktop-rpm#4](https://github.com/christian-korneck/claude-desktop-rpm/pull/4): the RPM spec builds a working Claude Desktop 2.x on Fedora (bump to 2.2553.1)
 - [Mbed-TLS/mbedtls#11002](https://github.com/Mbed-TLS/mbedtls/pull/11002): the `cert_write` and `cert_req` sample programs accept IPv6 addresses in `san=IP:` without overflowing the stack, and keep each IP entry's own address (backports [#11003](https://github.com/Mbed-TLS/mbedtls/pull/11003), [#11004](https://github.com/Mbed-TLS/mbedtls/pull/11004))
-- [aicodeking/leanrea#2](https://github.com/aicodeking/leanrea/pull/2): the skill's piped commands run as written, instead of passing `|` to the first command as an argument
 - [holepunchto/hyperdht#317](https://github.com/holepunchto/hyperdht/pull/317): after a relayed connection upgrades to direct, the server remembers the direct path to the client for reuse instead of the relay's address
 - [Exiv2/exiv2#9553](https://github.com/Exiv2/exiv2/pull/9553): image files shorter than 80 bytes, such as a tiny GIF or BMP, are recognised instead of reported as an unknown image type
 - [jgm/ipynb#4](https://github.com/jgm/ipynb/pull/4): notebooks whose outputs have a null execution count, which the format allows, can be read instead of being rejected
@@ -111,5 +108,6 @@ Fixes merged into other people's projects. One dot per merged pull request.
 - [pressly/goose#1164](https://github.com/pressly/goose/pull/1164): a migration whose `StatementBegin`/`StatementEnd` block holds only comments runs the statement after it, instead of silently skipping it and reporting success
 - [mitmproxy/mitmproxy#8583](https://github.com/mitmproxy/mitmproxy/pull/8583): HTTP/2 flows imported from a browser HAR file are treated as HTTP/2, so replaying them no longer sends an invalid `HTTP/2` request line
 - [sensepost/objection#825](https://github.com/sensepost/objection/pull/825): `patchipa --script-source` works when the script path includes a directory, instead of failing after patching with no IPA produced
+- [Niko1221/Strata#7612](https://github.com/Niko1221/Strata/pull/7612): `--layer-split` on a machine with one GPU no longer crashes the engine on the first long prompt
 
 Issues filed: [SkillSpector#638](https://github.com/NVIDIA/SkillSpector/issues/638), [#639](https://github.com/NVIDIA/SkillSpector/issues/639), [#640](https://github.com/NVIDIA/SkillSpector/issues/640), [SkillEvaluator#167](https://github.com/NVIDIA/SkillEvaluator/issues/167), [silverbullet-mcp#20](https://github.com/ahmad-a0/silverbullet-mcp/issues/20), [chrome-agent#12](https://github.com/captivus/chrome-agent/issues/12), [scc#783](https://github.com/boyter/scc/issues/783), [hindsight#5371](https://github.com/vectorize-io/hindsight/issues/5371), [gitea#39651](https://github.com/go-gitea/gitea/issues/39651), [rea#4797](https://github.com/morluto/rea/issues/4797), [#4806](https://github.com/morluto/rea/issues/4806), [#7226](https://github.com/morluto/rea/issues/7226), [pandoc#12008](https://github.com/jgm/pandoc/issues/12008), [SkillOpt#316](https://github.com/microsoft/SkillOpt/issues/316), [ar#16](https://github.com/blakesmith/ar/issues/16), [dicom#392](https://github.com/suyashkumar/dicom/issues/392), [gnostic-models#31](https://github.com/google/gnostic-models/issues/31), [libopenapi#693](https://github.com/pb33f/libopenapi/issues/693), [gval#123](https://github.com/PaesslerAG/gval/issues/123), [otpauth#44](https://github.com/dim13/otpauth/issues/44), [lute#236](https://github.com/88250/lute/issues/236).
