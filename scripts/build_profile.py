@@ -28,7 +28,7 @@ OUT = ROOT / "generated"
 MAX_DOTS = 10
 # Merged upstream, but GitHub shows them as closed: these projects push the
 # fix to their main branch by hand instead of pressing merge.
-LANDED_BY_HAND = ("curl/curl#23469",)
+LANDED_BY_HAND = ("curl/curl#23469", "Niko1221/Strata#7612")
 
 PALETTES = {
     "dark": {
