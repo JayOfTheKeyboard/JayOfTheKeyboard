@@ -26,6 +26,8 @@ OWN_ACCOUNTS = ("JayOfTheKeyboard", "sigiletlabs")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "generated"
 MAX_DOTS = 10
+HEADLINE = "Bug fixes and small, fast tools"
+BANNER_W = 1280
 # Merged upstream, but GitHub shows them as closed: these projects push the
 # fix to their main branch by hand instead of pressing merge.
 LANDED_BY_HAND = ("curl/curl#23469", "Niko1221/Strata#7612")
@@ -167,12 +169,29 @@ def mark(mode, x, y, size):
             f"{inner.strip()}</svg>")
 
 
-def banner(o, mode, merged, projects, in_review):
+def wrap(o, words, size, max_width, sep=" · "):
+    """Break words into lines no wider than max_width."""
+    lines, line = [], ""
+    for word in words:
+        longer = line + sep + word if line else word
+        if line and o.width(longer, size) > max_width:
+            lines.append(line)
+            line = word
+        else:
+            line = longer
+    return lines + [line] if line else lines
+
+
+def banner(o, mode, merged, names, in_review):
+    """The banner SVG and its height, which grows with the list of projects."""
     p = PALETTES[mode]
-    w, h = 1280, 320
+    w = BANNER_W
     tx = 64 + 200 + 48
     max_text = w - tx - 64
-    headline = "Tools for AI coding agents"
+    headline = HEADLINE
+    name_lines = wrap(o, names, 14, max_text)
+    h = 268 + 22 * len(name_lines) + 26
+    mark_y = h / 2 - 100
     hsize = o.fit(headline, 44, max_text - 34, weight=700)
     hwidth = o.width(headline, hsize, weight=700)
 
@@ -181,10 +200,10 @@ def banner(o, mode, merged, projects, in_review):
         f"<title>Jeremy Levartovsky: {headline.lower()}</title>",
         '<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">'
         f'<circle cx="10" cy="10" r="1.5" fill="{p["banner_dot"]}"/></pattern>'
-        '<clipPath id="round"><circle cx="164" cy="160" r="100"/></clipPath></defs>',
+        f'<clipPath id="round"><circle cx="164" cy="{h / 2:g}" r="100"/></clipPath></defs>',
         f'<rect width="{w}" height="{h}" fill="{p["banner_bg"]}"/>',
         f'<rect width="{w}" height="{h}" fill="url(#dots)"/>',
-        f'<g clip-path="url(#round)">{mark(mode, 64, 60, 200)}</g>',
+        f'<g clip-path="url(#round)">{mark(mode, 64, f"{mark_y:g}", 200)}</g>',
         f'<path fill="{p["banner_accent"]}" d="{o.path("jay@au ~ $", 18, tx, 100)}"/>',
         f'<path fill="{p["banner_muted"]}" d="{o.path(" whoami", 18, tx + o.width("jay@au ~ $", 18), 100)}"/>',
         f'<path fill="{p["banner_ink"]}" d="{o.path(headline, hsize, tx, 160, weight=700)}"/>',
@@ -192,19 +211,20 @@ def banner(o, mode, merged, projects, in_review):
         f'height="{hsize * 0.95:.1f}" fill="{p["banner_accent"]}">'
         '<animate attributeName="opacity" values="1;0" dur="1.1s" calcMode="discrete" '
         'repeatCount="indefinite"/></rect>',
-        f'<path fill="{p["banner_muted"]}" d="{o.path("Claude Code · Codex · MCP servers · agent skills", 16, tx, 200)}"/>',
-        f'<rect x="{tx}" y="226" width="{max_text}" height="1" fill="{p["banner_dot"]}"/>',
+        f'<rect x="{tx}" y="186" width="{max_text}" height="1" fill="{p["banner_dot"]}"/>',
     ]
     x = tx
-    for number, label in ((merged, "merged upstream"), (projects, "projects"), (in_review, "in review")):
+    for number, label in ((merged, "PRs merged"), (len(names), "projects"), (in_review, "PRs open")):
         num = str(number)
-        parts.append(f'<path fill="{p["banner_accent"]}" d="{o.path(num, 16, x, 262, weight=600)}"/>')
+        parts.append(f'<path fill="{p["banner_accent"]}" d="{o.path(num, 16, x, 222, weight=600)}"/>')
         x += o.width(num, 16, weight=600)
         rest = " " + label
-        parts.append(f'<path fill="{p["banner_muted"]}" d="{o.path(rest, 16, x, 262)}"/>')
+        parts.append(f'<path fill="{p["banner_muted"]}" d="{o.path(rest, 16, x, 222)}"/>')
         x += o.width(rest, 16) + 36
+    for i, line in enumerate(name_lines):
+        parts.append(f'<path fill="{p["banner_ink"]}" d="{o.path(line, 14, tx, 262 + 22 * i)}"/>')
     parts.append("</svg>")
-    return "\n".join(parts) + "\n"
+    return "\n".join(parts) + "\n", h
 
 
 def stamp(o, mode, owner, name, count):
@@ -259,8 +279,8 @@ def main():
         old.unlink()
 
     for mode in PALETTES:
-        (OUT / f"banner-{mode}.svg").write_text(
-            banner(o, mode, len(merged_items), len(repos), len(open_items)))
+        svg, banner_h = banner(o, mode, len(merged_items), [name for (_, name), _ in repos], len(open_items))
+        (OUT / f"banner-{mode}.svg").write_text(svg)
 
     links = []
     for (owner, name), info in repos:
@@ -276,7 +296,7 @@ def main():
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text()
     readme = replace_block(readme, "banner", picture(
-        "generated/banner", "Jeremy Levartovsky: tools for AI coding agents", 1280, 320))
+        "generated/banner", f"Jeremy Levartovsky: {HEADLINE.lower()}. {len(merged_items)} pull requests merged in {len(repos)} projects", BANNER_W, banner_h))
     readme = replace_block(readme, "stamps", "\n".join(links))
     readme_path.write_text(readme)
     print(f"{len(merged_items)} merged in {len(repos)} repos, {len(open_items)} open")

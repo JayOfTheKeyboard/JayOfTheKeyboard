@@ -1,5 +1,5 @@
 <!-- generated:banner -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="generated/banner-dark.svg"><img src="generated/banner-light.svg" alt="Jeremy Levartovsky: tools for AI coding agents" width="1280" height="320"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/banner-dark.svg"><img src="generated/banner-light.svg" alt="Jeremy Levartovsky: bug fixes and small, fast tools. 46 pull requests merged in 23 projects" width="1280" height="360"></picture>
 <!-- /generated:banner -->
 
 I'm Jeremy, a developer in Australia. I write mostly Go and Rust, and I'm a little obsessed with making software fast and lean.
@@ -22,9 +22,25 @@ If you work on similar things, I'd like to hear from you. Open an issue on any o
 
 - [axi-rs](https://github.com/sigiletlabs/axi-rs): a small Rust library for command-line tools that AI agents run. Output is compact, a mistyped flag stops the tool with an error the agent can act on, and long lists say how much was cut. On [crates.io](https://crates.io/crates/axi-rs).
 
+## In the works
+
+Not public yet, and the names may change.
+
+- **go7**: a Go version of the [Context7](https://github.com/upstash/context7) MCP server, which gives coding agents current library documentation.
+- **codectx**: read-only code search for AI agents working in a sandbox. An agent gets the lines it asks for and never sees your Git credentials.
+- **xo**: hands coding tasks to AI agents, keeps an eye on each account's quota and collects their reports.
+
 ## Merged upstream
 
-Fixes merged into other people's projects. One dot per merged pull request.
+A few of the fixes I've had merged into other people's projects:
+
+- [pandoc](https://github.com/jgm/pandoc/pull/12007): converting a Jupyter notebook with long cell output went from 41 seconds to 1.4 on one reported notebook.
+- [Mailpit](https://github.com/axllent/mailpit/pull/764): a message it can't parse is now rejected. Before, it told the sender the message was accepted, then dropped it.
+- [curl](https://github.com/curl/curl/pull/23469): `-O -J` no longer fails when the server sends an empty filename. It uses the name from the URL.
+- [osv-scanner](https://github.com/google/osv-scanner/pull/3214): one malformed Rust library no longer crashes Google's vulnerability scanner partway through a scan.
+- [frida-tools](https://github.com/frida/frida-tools/pull/214): `frida-pull` works in CI. It used to exit 0 without copying the file.
+
+Every project, with one dot per merged pull request:
 
 <!-- generated:stamps -->
 <a href="https://github.com/neuledge/context/pulls?q=is%3Apr%20author%3AJayOfTheKeyboard%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="generated/stamps/neuledge-context-dark.svg"><img src="generated/stamps/neuledge-context-light.svg" alt="neuledge/context: 8 merged" width="148" height="184"></picture></a>
