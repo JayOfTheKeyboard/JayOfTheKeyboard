@@ -118,6 +118,9 @@ Every project, with one dot per merged pull request:
 - [88250/lute#237](https://github.com/88250/lute/pull/237): a block with an id shorter than 14 characters no longer crashes the Markdown editor engine
 - [frida/frida-tools#214](https://github.com/frida/frida-tools/pull/214): `frida-pull` and `frida-push` finish their copy when stdin is empty, as it is in CI, instead of stopping before the file is written
 - [Niko1221/Strata#7612](https://github.com/Niko1221/Strata/pull/7612): `--layer-split` on a machine with one GPU no longer crashes the engine on the first long prompt (shipped in v0.2.37)
+- [slint-ui/slint#15693](https://github.com/slint-ui/slint/pull/15693): on older Android versions, lists and other scrollable areas respond to touch in landscape while the navigation bar is showing
+- [Niko1221/Strata#12089](https://github.com/Niko1221/Strata/pull/12089): `--batch` counts the memory the experts need when RAM is tight, so the engine turns batching down instead of being killed for running out of memory (shipped in v0.2.47)
+- [Niko1221/Strata#12192](https://github.com/Niko1221/Strata/pull/12192): when a start is refused for lack of GPU memory, the engine exits with an error instead of sometimes crashing (shipped in v0.2.48)
 
 </details>
 
@@ -131,7 +134,6 @@ Every project, with one dot per merged pull request:
 - [mitmproxy/mitmproxy#8583](https://github.com/mitmproxy/mitmproxy/pull/8583): HTTP/2 flows imported from a browser HAR file are treated as HTTP/2, so replaying them no longer sends an invalid `HTTP/2` request line
 - [sensepost/objection#825](https://github.com/sensepost/objection/pull/825): `patchipa --script-source` works when the script path includes a directory, instead of failing after patching with no IPA produced
 - [eddyizm/tempus#1456](https://github.com/eddyizm/tempus/pull/1456): deleting a playlist from its own page closes the page, instead of showing "Playlist not found"
-- [slint-ui/slint#15693](https://github.com/slint-ui/slint/pull/15693): on older Android versions, lists and other scrollable areas respond to touch in landscape while the navigation bar is showing
 - [spartanz51/tutabridge#189](https://github.com/spartanz51/tutabridge/pull/189): Tuta labels show up in mail clients as IMAP keywords, and can be set, removed and searched
 - [rest-sh/restish#469](https://github.com/rest-sh/restish/pull/469): a CBOR or MessagePack response containing a map with a NaN key is printed instead of crashing the command
 
